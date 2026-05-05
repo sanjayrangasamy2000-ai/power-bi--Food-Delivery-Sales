@@ -1,0 +1,59 @@
+table Restaurant_details
+	lineageTag: edc12505-53ee-4739-bfc3-a15e3edda305
+
+	column 'Restaurant ID'
+		dataType: string
+		lineageTag: c96cb2a1-1f40-4943-9b1e-662fcc9f7c0b
+		summarizeBy: none
+		sourceColumn: Restaurant ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 7cc98d23-153f-4dab-8d65-03f6b26d1e4e
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cuisine Type'
+		dataType: string
+		lineageTag: ef1094fe-2a5e-403d-a145-090e9072e2ab
+		summarizeBy: none
+		sourceColumn: Cuisine Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dine-in Available'
+		dataType: string
+		lineageTag: 83620b61-1adc-459e-be60-9329f7f98181
+		summarizeBy: none
+		sourceColumn: Dine-in Available
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Food Category'
+		dataType: string
+		lineageTag: e54bc0df-4e34-4c06-a6c7-b91ffe76e6ec
+		summarizeBy: none
+		sourceColumn: Food Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Restaurant_details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Sanjay Rangasamy\Downloads\QUESTION_Transformation2POWERBI.xlsx"), null, true),
+				    Restaurant_details_Sheet = Source{[Item="Restaurant_details",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Restaurant_details_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Restaurant ID", type text}, {"Name", type text}, {"Cuisine Type", type text}, {"Dine-in Available", type text}, {"Food Category", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

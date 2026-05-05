@@ -1,0 +1,52 @@
+table Delivery_person_details
+	lineageTag: c02ab044-6443-437d-9218-706b3434a5f5
+
+	column Delivery_person_ID
+		dataType: string
+		lineageTag: ca9b8c66-2378-47c3-affc-0ba09604e9c5
+		summarizeBy: none
+		sourceColumn: Delivery_person_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Delivery_person_Age
+		dataType: int64
+		formatString: 0
+		lineageTag: feacb869-6685-4ba1-ab29-71acac542e66
+		summarizeBy: sum
+		sourceColumn: Delivery_person_Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_condition
+		dataType: int64
+		formatString: 0
+		lineageTag: 16b08650-6102-4956-8571-4728c5eb6767
+		summarizeBy: sum
+		sourceColumn: Vehicle_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_of_vehicle
+		dataType: string
+		lineageTag: 2c3bd73a-131e-4d6c-900e-76c1a8207403
+		summarizeBy: none
+		sourceColumn: Type_of_vehicle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Delivery_person_details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Sanjay Rangasamy\Downloads\QUESTION_Transformation2POWERBI.xlsx"), null, true),
+				    Delivery_person_details_Sheet = Source{[Item="Delivery_person_details",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Delivery_person_details_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Delivery_person_ID", type text}, {"Delivery_person_Age", Int64.Type}, {"Vehicle_condition", Int64.Type}, {"Type_of_vehicle", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,318 @@
+table Order_details
+	lineageTag: a337d526-ee3e-4435-ae66-69ed220af2d3
+
+	column 'Order Id'
+		dataType: string
+		lineageTag: 5611006e-fb90-4322-be3a-2d5e6a0b0d13
+		summarizeBy: none
+		sourceColumn: Order Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: f5ae02a0-b90d-48f9-a861-dc526162180f
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Restaurant ID'
+		dataType: string
+		lineageTag: 63322da9-6fcc-48a6-98fe-0c5a6c636d52
+		summarizeBy: none
+		sourceColumn: Restaurant ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7156c6db-aaa6-43ef-b7de-eab383feb453
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		variation Variation
+			isDefault
+			relationship: 2cdf947b-49cc-4f96-8839-c92fecb65381
+			defaultHierarchy: LocalDateTable_44f1dda1-d618-4b9e-9460-740ade434027.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Time Ordered'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 14ae1688-4976-430b-b707-aa07f9c25699
+		summarizeBy: none
+		sourceColumn: Time Ordered
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Type Of Order'
+		dataType: string
+		lineageTag: e66cdc7a-621d-434f-8e14-062dc69dca5f
+		summarizeBy: none
+		sourceColumn: Type Of Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Value'
+		dataType: int64
+		formatString: 0
+		lineageTag: ff953d7e-39a1-4ef8-a807-8cf80093e2c6
+		summarizeBy: sum
+		sourceColumn: Order Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Value Category'
+		dataType: string
+		lineageTag: 1cb938b8-6011-4de8-85cd-4b6effcdae76
+		summarizeBy: none
+		sourceColumn: Order Value Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User_details.Delivery Location Latitude'
+		dataType: double
+		lineageTag: d481c417-cfc6-4c1a-9be2-88a2674c8599
+		summarizeBy: sum
+		sourceColumn: User_details.Delivery Location Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'User_details.Delivery Location Longitude'
+		dataType: double
+		lineageTag: 92f46ee1-57e9-43e2-a837-68adb78db899
+		summarizeBy: sum
+		sourceColumn: User_details.Delivery Location Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'User_details.Age'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5027f14-17bc-4199-8534-4753621f5141
+		summarizeBy: sum
+		sourceColumn: User_details.Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User_details.Gender'
+		dataType: string
+		lineageTag: 3ddec4b6-40dc-45b6-9ece-a5c243dafce6
+		summarizeBy: none
+		sourceColumn: User_details.Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User_details.City'
+		dataType: string
+		lineageTag: ccc7212d-8c5d-44c1-8b88-39bec96de6aa
+		summarizeBy: none
+		sourceColumn: User_details.City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'User_details.Age group'
+		dataType: string
+		lineageTag: ef12c244-5f88-488d-a957-94e7ebce8c7a
+		summarizeBy: none
+		sourceColumn: User_details.Age group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Restaurant_details.Name'
+		dataType: string
+		lineageTag: c1d1d3fb-eb64-4415-acce-ac387049e8b8
+		summarizeBy: none
+		sourceColumn: Restaurant_details.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Restaurant_details.Cuisine Type'
+		dataType: string
+		lineageTag: 733ec72c-f79d-4908-8867-885573172b39
+		summarizeBy: none
+		sourceColumn: Restaurant_details.Cuisine Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Restaurant_details.Dine-in Available'
+		dataType: string
+		lineageTag: 5e5d6df4-bfec-4d46-b8fa-05b937c982ee
+		summarizeBy: none
+		sourceColumn: Restaurant_details.Dine-in Available
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Restaurant_details.Food Category'
+		dataType: string
+		lineageTag: 6e8bc7db-1f81-4f00-abcc-303e3e6e67fc
+		summarizeBy: none
+		sourceColumn: Restaurant_details.Food Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Order Id'
+		dataType: string
+		lineageTag: 4e8c0ef2-d760-4e24-9793-97c5d17922a2
+		summarizeBy: none
+		sourceColumn: Delivery_details.Order Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Delivery Person Id'
+		dataType: string
+		lineageTag: 955078ac-93bf-4631-b977-f749b37499b5
+		summarizeBy: none
+		sourceColumn: Delivery_details.Delivery Person Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Time Order Picked'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 35f20753-3364-4795-a842-088c461f1082
+		summarizeBy: none
+		sourceColumn: Delivery_details.Time Order Picked
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column 'Delivery_details.Weather Conditions'
+		dataType: string
+		lineageTag: 526215d5-d7eb-4abb-909a-fa979445e368
+		summarizeBy: none
+		sourceColumn: Delivery_details.Weather Conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Road Traffic Density'
+		dataType: string
+		lineageTag: 1bf27715-683b-4382-9259-bbcdad5e1360
+		summarizeBy: none
+		sourceColumn: Delivery_details.Road Traffic Density
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Multiple Deliveries'
+		dataType: int64
+		formatString: 0
+		lineageTag: 563b8029-7257-4ad9-b616-d3a5e42451eb
+		summarizeBy: sum
+		sourceColumn: Delivery_details.Multiple Deliveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Festival'
+		dataType: string
+		lineageTag: ab9ff2ce-698f-4a06-a559-befd91ee332f
+		summarizeBy: none
+		sourceColumn: Delivery_details.Festival
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Time Taken (Min)'
+		dataType: int64
+		formatString: 0
+		lineageTag: c15a8991-b4c7-4c3d-ba49-1ab4b695a540
+		summarizeBy: sum
+		sourceColumn: Delivery_details.Time Taken (Min)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_details.Delivery Person Ratings'
+		dataType: int64
+		lineageTag: 09afc29c-18f0-4c67-87da-22cd05669568
+		summarizeBy: sum
+		sourceColumn: Delivery_details.Delivery Person Ratings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Delivery_details.Tip'
+		dataType: int64
+		formatString: 0
+		lineageTag: 19d6d49f-2f46-47f8-9545-9d6b7697e686
+		summarizeBy: sum
+		sourceColumn: Delivery_details.Tip
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_person_details.Delivery_person_Age'
+		dataType: int64
+		formatString: 0
+		lineageTag: 850d5a04-004b-436e-9e09-7fec0efef271
+		summarizeBy: sum
+		sourceColumn: Delivery_person_details.Delivery_person_Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_person_details.Vehicle_condition'
+		dataType: int64
+		formatString: 0
+		lineageTag: 172d838f-7a74-4172-a77e-c70f766d7d5f
+		summarizeBy: sum
+		sourceColumn: Delivery_person_details.Vehicle_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery_person_details.Type_of_vehicle'
+		dataType: string
+		lineageTag: a4eb7814-e6a8-495a-a24f-39ae70dca7cd
+		summarizeBy: none
+		sourceColumn: Delivery_person_details.Type_of_vehicle
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pickup Duration'
+		dataType: double
+		lineageTag: e8d8c940-f817-47b2-a06f-1de4d41b989a
+		summarizeBy: sum
+		sourceColumn: Pickup Duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Order_details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Sanjay Rangasamy\Downloads\QUESTION_Transformation2POWERBI.xlsx"), null, true),
+				    Order_details_Sheet = Source{[Item="Order_details",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Order_details_Sheet, [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"Column8", "Column9", "Column10"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Columns", "Order Value Category", each if [Order Value] <= 500 then "Low" else if [Order Value] <= 1000 then "Medium" else "High"),
+				    #"Merged Queries" = Table.NestedJoin(#"Added Conditional Column", {"Customer ID"}, User_details, {"Customer ID"}, "User_details", JoinKind.LeftOuter),
+				    #"Expanded User_details" = Table.ExpandTableColumn(#"Merged Queries", "User_details", {"Delivery Location Latitude", "Delivery Location Longitude", "Age", "Gender", "City", "Age group"}, {"User_details.Delivery Location Latitude", "User_details.Delivery Location Longitude", "User_details.Age", "User_details.Gender", "User_details.City", "User_details.Age group"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded User_details", {"Restaurant ID"}, Restaurant_details, {"Restaurant ID"}, "Restaurant_details", JoinKind.LeftOuter),
+				    #"Expanded Restaurant_details" = Table.ExpandTableColumn(#"Merged Queries1", "Restaurant_details", {"Name", "Cuisine Type", "Dine-in Available", "Food Category"}, {"Restaurant_details.Name", "Restaurant_details.Cuisine Type", "Restaurant_details.Dine-in Available", "Restaurant_details.Food Category"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Expanded Restaurant_details", {"Order Id"}, Delivery_details, {"Order Id"}, "Delivery_details", JoinKind.LeftOuter),
+				    #"Expanded Delivery_details" = Table.ExpandTableColumn(#"Merged Queries2", "Delivery_details", {"Order Id", "Delivery Person Id", "Time Order Picked", "Weather Conditions", "Road Traffic Density", "Multiple Deliveries", "Festival", "Time Taken (Min)", "Delivery Person Ratings", "Tip"}, {"Delivery_details.Order Id", "Delivery_details.Delivery Person Id", "Delivery_details.Time Order Picked", "Delivery_details.Weather Conditions", "Delivery_details.Road Traffic Density", "Delivery_details.Multiple Deliveries", "Delivery_details.Festival", "Delivery_details.Time Taken (Min)", "Delivery_details.Delivery Person Ratings", "Delivery_details.Tip"}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Expanded Delivery_details", {"Delivery_details.Delivery Person Id"}, Delivery_person_details, {"Delivery_person_ID"}, "Delivery_person_details", JoinKind.LeftOuter),
+				    #"Expanded Delivery_person_details" = Table.ExpandTableColumn(#"Merged Queries3", "Delivery_person_details", {"Delivery_person_Age", "Vehicle_condition", "Type_of_vehicle"}, {"Delivery_person_details.Delivery_person_Age", "Delivery_person_details.Vehicle_condition", "Delivery_person_details.Type_of_vehicle"}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Expanded Delivery_person_details", {"Delivery_person_details.Delivery_person_Age"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Errors", "Pickup Duration", each [Delivery_details.Time Order Picked]-[Time Ordered]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Pickup Duration", type duration}}),
+				    #"Removed Errors1" = Table.RemoveRowsWithErrors(#"Changed Type", {"Pickup Duration"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Errors1", each [Pickup Duration] <> null and [Pickup Duration] <> ""),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Order Date", type date}, {"Time Ordered", type time}, {"Order Value", Int64.Type}, {"Delivery_details.Time Order Picked", type time}, {"Delivery_details.Multiple Deliveries", Int64.Type}, {"Delivery_details.Time Taken (Min)", Int64.Type}, {"Delivery_details.Delivery Person Ratings", Int64.Type}, {"Delivery_details.Tip", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

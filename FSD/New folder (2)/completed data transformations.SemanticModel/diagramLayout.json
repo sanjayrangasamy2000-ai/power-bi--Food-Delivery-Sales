@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 49.999999999999986,
+            "y": 112.11884566707687
+          },
+          "nodeIndex": "Delivery_details",
+          "nodeLineageTag": "9077a296-20aa-4359-b7de-1ec883c07ef9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20225510460887,
+            "y": 97.886687578720824
+          },
+          "nodeIndex": "Delivery_person_details",
+          "nodeLineageTag": "c02ab044-6443-437d-9218-706b3434a5f5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.41040181545554,
+            "y": -41.62130223082076
+          },
+          "nodeIndex": "Order_details",
+          "nodeLineageTag": "a337d526-ee3e-4435-ae66-69ed220af2d3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.62216291713651,
+            "y": -50
+          },
+          "nodeIndex": "Restaurant_details",
+          "nodeLineageTag": "edc12505-53ee-4739-bfc3-a15e3edda305",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.6221629171364,
+            "y": 107.05942283353841
+          },
+          "nodeIndex": "User_details",
+          "nodeLineageTag": "0da8bdaa-92cf-4687-af24-a3d57b52c227",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

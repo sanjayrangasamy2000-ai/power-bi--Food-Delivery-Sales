@@ -1,0 +1,17 @@
+relationship AutoDetected_4984a236-bfb1-4a6f-be48-e7d19fdcf1e5
+	fromColumn: Delivery_details.'Delivery Person Id'
+	toColumn: Delivery_person_details.Delivery_person_ID
+
+relationship AutoDetected_b8b0c490-8565-4a1a-994b-7e127527ab7f
+	fromColumn: Order_details.'Restaurant ID'
+	toColumn: Restaurant_details.'Restaurant ID'
+
+relationship AutoDetected_ad553b3a-1a71-4f44-82dd-62721e6f1844
+	fromColumn: Order_details.'Delivery_details.Delivery Person Id'
+	toColumn: Delivery_person_details.Delivery_person_ID
+
+relationship 2cdf947b-49cc-4f96-8839-c92fecb65381
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Order_details.'Order Date'
+	toColumn: LocalDateTable_44f1dda1-d618-4b9e-9460-740ade434027.Date
+

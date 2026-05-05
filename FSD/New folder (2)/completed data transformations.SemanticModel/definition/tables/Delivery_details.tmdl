@@ -1,0 +1,98 @@
+table Delivery_details
+	lineageTag: 9077a296-20aa-4359-b7de-1ec883c07ef9
+
+	column 'Order Id'
+		dataType: string
+		lineageTag: daaed1e7-9020-44cf-b68b-84ba5b68c752
+		summarizeBy: none
+		sourceColumn: Order Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Person Id'
+		dataType: string
+		lineageTag: f7abb956-ada0-4de8-ac54-82e86eafc2f6
+		summarizeBy: none
+		sourceColumn: Delivery Person Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Order Picked'
+		dataType: string
+		lineageTag: e6f07012-b59c-44ba-835a-c89010a13f4b
+		summarizeBy: none
+		sourceColumn: Time Order Picked
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weather Conditions'
+		dataType: string
+		lineageTag: b3436fa4-f4e9-479b-ab62-deafcda57b7f
+		summarizeBy: none
+		sourceColumn: Weather Conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Road Traffic Density'
+		dataType: string
+		lineageTag: 29ecef4b-26c4-4a22-ab74-dbf5f47c1442
+		summarizeBy: none
+		sourceColumn: Road Traffic Density
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple Deliveries'
+		dataType: string
+		lineageTag: 067d3157-d595-4917-a57c-a951bbe40879
+		summarizeBy: none
+		sourceColumn: Multiple Deliveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column Festival
+		dataType: string
+		lineageTag: 8e4e00c7-a94c-405d-815a-75eecdd3436b
+		summarizeBy: none
+		sourceColumn: Festival
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Taken (Min)'
+		dataType: string
+		lineageTag: a38e74e5-e882-49d0-bfb4-93a6edfb91d9
+		summarizeBy: none
+		sourceColumn: Time Taken (Min)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Person Ratings'
+		dataType: string
+		lineageTag: 236df2a2-8d7b-4749-af99-fc178936b9d4
+		summarizeBy: none
+		sourceColumn: Delivery Person Ratings
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tip
+		dataType: string
+		lineageTag: 45853abe-7eb9-4a92-a168-c8395b02716a
+		summarizeBy: none
+		sourceColumn: Tip
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Delivery_details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Sanjay Rangasamy\Downloads\QUESTION_Transformation2POWERBI.xlsx"), null, true),
+				    Delivery_details_Sheet = Source{[Item="Delivery_details",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Delivery_details_Sheet, [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"Column11"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
